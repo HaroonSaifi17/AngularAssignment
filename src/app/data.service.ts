@@ -25,7 +25,8 @@ export class DataService {
   private dataSubject: BehaviorSubject<Item[]> = new BehaviorSubject<Item[]>(
     []
   );
-  private data$: Observable<Item[]> = this.dataSubject.asObservable();
+  private query = '';
+  private filters: string[] = [];
   private originalData: Item[] = [];
 
   constructor(private http: HttpClient) {
@@ -35,7 +36,7 @@ export class DataService {
   private loadData() {
     this.http.get<Item[]>('assets/data.json').subscribe((data) => {
       this.originalData = data;
-      this.dataSubject.next(data);
+      this.filterData(this.query, this.filters);
     });
   }
 
@@ -44,9 +45,11 @@ export class DataService {
   }
 
   filterData(searchValue: string, filterArray: string[]): void {
+    this.query = searchValue.trim().toLowerCase();
+    this.filters = [...filterArray];
     const filteredData = this.originalData.filter(
       (item) =>
-        item.name.toLowerCase().includes(searchValue.toLowerCase()) &&
+        item.name.toLowerCase().includes(this.query) &&
         filterArray.every((filter) => item.tags.includes(filter))
     );
     this.dataSubject.next(filteredData);

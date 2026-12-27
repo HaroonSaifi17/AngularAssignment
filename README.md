@@ -1,41 +1,20 @@
- # AngularAssignment
+# Material finder
 
-[![Node.js](https://img.shields.io/badge/Node.js-20.x-green.svg)](https://nodejs.org/)
-[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E.svg)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-[![Angular Version](https://img.shields.io/badge/Angular-v17-red)](https://angular.io/)
-[![Built with Tailwind CSS](https://img.shields.io/badge/Built_with-Tailwind_CSS-blueviolet?style=flat&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![Built with TypeScript](https://img.shields.io/badge/Built_with-TypeScript-blue?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+![Angular](https://img.shields.io/badge/Angular-17425B?style=flat) ![Tailwind](https://img.shields.io/badge/Tailwind-16685F?style=flat) ![Bun](https://img.shields.io/badge/Bun-474779?style=flat)
 
+Browse materials by name, manufacturing technology and industry.
 
-## Installation
+## Getting started
 
-To get started, follow these steps:
+Use Bun 1.5 and Node.js 20.19 for this Angular 17 project.
 
-1. Clone this repository to your local machine.
-
-```bash
-git clone https://github.com/haroonsaifi17/AngularAssignment.git && cd AngularAssignment
+```sh
+bun install --frozen-lockfile
+bun run start
 ```
 
-2. Install project dependencies using npm
+Open http://localhost:4200. Data lives in `src/assets/data.json`. Search combines with all selected tags. Remove a tag to clear its checkbox, or clear all filters to keep just the text search.
 
-```bash
-npm install
-```
+Run `bun run build` to create a production build.
 
-## Usage
-
-To run the app, use the following command:
-
-```bash
-npm run start
-```
-
-### Contribution:
-
-Contributions are welcome! Feel free to submit pull requests or open issues for any suggestions, bug fixes, or improvements.
-
-### License:
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
+[License](LICENSE)
