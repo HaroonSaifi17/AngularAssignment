@@ -84,6 +84,7 @@ export class SearchBarComponent {
       ...this.selectedTechOptions,
       ...this.selectedIndustryOptions,
     ];
+    this.dataService.filterData(this.searchQuery, this.filterTags);
     this.isFilterOpen = false;
   }
 
@@ -97,6 +98,10 @@ export class SearchBarComponent {
   }
 
   removeFilterTag(tag: string): void {
-    this.filterTags = this.filterTags.filter((value) => value !== tag);
+    const techIndex = this.techOptions.indexOf(tag);
+    const industryIndex = this.industryOptions.indexOf(tag);
+    if (techIndex >= 0) this.techCheckboxStates[techIndex] = false;
+    if (industryIndex >= 0) this.industryCheckboxStates[industryIndex] = false;
+    this.updateCheckedValues();
   }
 }
